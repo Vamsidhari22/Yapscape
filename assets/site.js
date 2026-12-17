@@ -84,3 +84,65 @@
   else if (get() !== 'denied') showBanner();
   document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', showBanner));
 })();
+
+// sign-up form -> Formspree
+(() => {
+  const form = document.getElementById('signup');
+  if (!form) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const status = form.querySelector('.status');
+  const btn = form.querySelector('button[type="submit"]');
+  form.noValidate = true;
+  const setErr = (name, msg) => {
+    form.querySelector('[data-err="' + name + '"]').textContent = msg;
+    if (msg) form.elements[name].setAttribute('aria-invalid', 'true'); else form.elements[name].removeAttribute('aria-invalid');
+  };
+  form.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.name === 'name' || t.name === 'email') setErr(t.name, '');
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    const data = new FormData(form);
+    [...data].forEach(([k, val]) => data.set(k, val.trim()));
+    const name = data.get('name'), email = data.get('email');
+    setErr('name', name ? '' : 'We’ll need your name to say hello.');
+    setErr('email', !email ? 'Where should we send your invite?' : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? '' : 'That address looks incomplete.');
+    const bad = form.querySelector('[aria-invalid]');
+    if (bad) { bad.focus(); return; }
+    btn.disabled = true;
+    status.className = 'status';
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+      if (!res.ok) throw new Error('bad status');
+      form.reset();
+      form.classList.add('sent');
+      form.querySelector('.success').focus();
+      celebrate();
+    } catch (_) {
+      status.className = 'status error';
+      status.textContent = 'Something went wrong sending that. Please try again, or email us at hello@getyapscape.com.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function celebrate() {
+    if (reduce) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'confetti';
+    wrap.setAttribute('aria-hidden', 'true');
+    const colors = ['#4a8ff0', '#1c66c1', '#9cc7fb', '#ffffff', '#d8e9ff', '#2b7fe4'];
+    for (let i = 0; i < 80; i++) {
+      const b = document.createElement('i');
+      const w = 6 + Math.random() * 5;
+      b.style.cssText = 'left:' + Math.random() * 100 + 'vw;width:' + w + 'px;height:' + (Math.random() > 0.5 ? w * 2 : w) + 'px;background:' + colors[i % colors.length] +
+        ';animation-duration:' + (2.6 + Math.random() * 2.2) + 's;animation-delay:' + Math.random() * 0.8 + 's;--x:' + (Math.random() - 0.5) * 160 + 'px;--r:' + (360 + Math.random() * 540) + 'deg';
+      wrap.append(b);
+    }
+    document.body.append(wrap);
+    setTimeout(() => wrap.remove(), 6000);
+  }
+})();
