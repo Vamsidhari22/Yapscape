@@ -1,42 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.getyapscape.com/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://www.getyapscape.com/assets/tour-poster.jpg</video:thumbnail_loc>
-      <video:title>Yapscape product tour</video:title>
-      <video:description>A tour of Yapscape with an example skincare brand: listening across nine platforms, sentiment and themes, answers with recommendations, competitor ads, account tracking, creators and publishing.</video:description>
-      <video:content_loc>https://www.getyapscape.com/yapscape-tour.mp4</video:content_loc>
-      <video:duration>57</video:duration>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://www.getyapscape.com/use-cases/agencies/</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://www.getyapscape.com/use-cases/in-house-teams/</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://www.getyapscape.com/platforms/reddit/</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://www.getyapscape.com/platforms/tiktok/</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://www.getyapscape.com/sample-report/</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://www.getyapscape.com/get-started/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.getyapscape.com/contact/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.getyapscape.com/sample-report/</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

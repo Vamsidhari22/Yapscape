@@ -1,43 +1,41 @@
 # Yapscape
 
-> Yapscape is a social listening and marketing intelligence platform for marketing agencies and in-house teams. It reads what people say about your brand, your competitors and your category, tells you what is changing and what to do about it, and lets you find creators, track accounts and publish posts from one place.
+> Yapscape is an AI-native growth partner for service businesses, based in Singapore. It helps businesses reach customers, improve their operations and grow through tailored marketing, strategy and AI-powered technology. Work is tailored to each business; there are no fixed packages or published prices.
 
-Example data is shown throughout the website.
+Examples on the website are illustrative and use made-up businesses.
 
-## Features
+## Services
 
-- Research: ask a question about a brand or product, or compare two. Yapscape reads public posts and comments on Instagram, TikTok, YouTube, X, Reddit, Threads, Facebook and LinkedIn, plus Amazon reviews (coverage varies by platform), and answers it with findings, recommendations and the comments behind them. Most reports take 5 to 30 minutes.
-- Sentiment, themes and trends: what people praise, complain about and ask for, and what changed over the chosen dates.
-- Competitor ads: what brands run on Meta, TikTok, LinkedIn and Google, and whether the comments back up their claims.
-- Creators: who already posts about a brand and how their audience reacts, plus suggested creators from TikTok and YouTube.
-- Connected accounts: your own accounts on LinkedIn, YouTube, Instagram, X, Facebook, Threads and TikTok, and up to three competitors on each, read every day, with weekly industry trends and email alerts.
-- Publishing: AI-drafted posts, suggested times, and publishing to Facebook, Instagram, LinkedIn, Threads, TikTok, X and YouTube.
-- ChatGPT and Claude: start research, read reports and schedule posts from a chat. Also works with Cursor, VS Code and other assistants that support MCP.
-- Exports: PDF, Excel and CSV.
+- Marketing & Distribution
+  - Content and brand distribution: content strategy, planning and calendars; ideation and scripting; founder-led content and LinkedIn ghostwriting; social media content and short-form video editing; repurposing; organic publishing and performance optimisation.
+  - Outreach and lead generation: ideal customer profiling, prospect research and lead lists; personalised cold email and LinkedIn outreach; sequences and follow-up; lead qualification and campaign optimisation.
+  - Search and discoverability: search engine optimisation (SEO); generative engine optimisation (GEO), meaning visibility in AI-powered search and answer engines; keyword and search-intent research; website content optimisation.
+- Strategy: market, audience and competitor research (including social listening where relevant); brand positioning and messaging; growth and content strategy; growth assessments and prioritisation; performance analysis.
+- Technology & AI Systems: AI and workflow automation; sales and growth infrastructure such as landing pages, sales funnels, CRM integrations, lead qualification, routing and follow-up; custom internal tools, reporting dashboards and integrations.
 
-## Who it is for
+Yapscape does not offer paid advertising management.
 
-Marketing agencies and in-house marketing teams: the founders, strategists and social media managers who need to know what their audience thinks before they brief, post or respond.
+## Who it works with
 
-## When teams use it
+Established service businesses, primarily in Singapore and mostly B2B: professional services, consulting firms, technology service firms, recruitment agencies, interior design firms and other specialised service businesses.
 
-- Before you brief a campaign: know what your audience actually thinks before you put anything in front of them.
-- Before a competitor's next move: see what they are doing, and catch the shift early enough to lead it.
-- Once a campaign goes live: track engagement on your accounts and how the comments feel about it.
+## How engagements work
 
-## Data and privacy
+1. Understand: a free 30-minute consultation, then getting to know the business, its customers, goals and challenges.
+2. Build: prioritising opportunities and implementing the marketing, workflows and technology the business needs.
+3. Grow: measuring performance, refining what works and supporting the business as it evolves.
 
-Yapscape reads publicly available posts, comments and reviews, plus the accounts a customer chooses to connect. It does not buy private data and never sells what it collects. Reads and recommendations act as guidance and insights only.
+Work can be a one-time project, an ongoing monthly retainer, or both. Pricing is quoted after understanding the scope. Clients keep their business data and ownership of bespoke deliverables, in line with the agreed engagement terms.
+
+## Technology
+
+Yapscape has built its own marketing intelligence software and AI integrations, and brings that engineering experience into client work.
 
 ## Links
 
-- [Homepage](https://www.getyapscape.com/): features, product tour and FAQ
-- [Get started](https://www.getyapscape.com/get-started/): the first report is on your own brand
-- [Sample report](https://www.getyapscape.com/sample-report/): the full report on example data is at https://app.getyapscape.com/demo
-- [Social listening for marketing agencies](https://www.getyapscape.com/use-cases/agencies/): how agencies use Yapscape for briefs, competitor moves and live campaigns
-- [Social listening for in-house teams](https://www.getyapscape.com/use-cases/in-house-teams/): for founders, brand leads and social media managers
-- [Reddit social listening](https://www.getyapscape.com/platforms/reddit/): why Reddit matters for brands and how Yapscape reads it
-- [TikTok social listening](https://www.getyapscape.com/platforms/tiktok/): trends, dupes and comments on TikTok
+- [Homepage](https://www.getyapscape.com/): services, approach, who we work with and FAQ
+- [Free consultation](https://www.getyapscape.com/#consultation)
 - [Contact](https://www.getyapscape.com/contact/): hello@getyapscape.com, or LinkedIn at https://www.linkedin.com/company/yapscape/
-- [Sign in](https://app.getyapscape.com/) (customers)
+- [Sample report from our software](https://www.getyapscape.com/sample-report/)
+- [Product login](https://app.getyapscape.com/) for existing software users
 - [Privacy policy](https://www.getyapscape.com/privacy/) and [Terms of use](https://www.getyapscape.com/terms/)
