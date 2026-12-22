@@ -85,47 +85,97 @@
   document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', showBanner));
 })();
 
-// sign-up form -> Formspree
+// consultation: CTA and form events, attribution, the lead form and the phone's sticky button.
+// Events carry no personal details: only where the click came from.
 (() => {
-  const form = document.getElementById('signup');
+  const track = (name, params) => { if (window.gtag) gtag('event', name, params || {}); };
+  document.querySelectorAll('[data-cta]').forEach((a) => a.addEventListener('click', () => track('consultation_cta_click', { placement: a.dataset.cta, source: location.pathname })));
+
+  // first and last touch (UTM tags, or the referring site), kept on this device and sent only with the form
+  try {
+    const q = new URLSearchParams(location.search);
+    const parts = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter((k) => q.get(k)).map((k) => k + '=' + q.get(k));
+    const ref = document.referrer ? new URL(document.referrer).hostname : '';
+    if (ref && ref !== location.hostname) parts.push('referrer=' + ref);
+    if (parts.length) {
+      const touch = parts.join('&') + '&date=' + new Date().toISOString().slice(0, 10);
+      if (!localStorage.getItem('yap-first-touch')) localStorage.setItem('yap-first-touch', touch);
+      localStorage.setItem('yap-last-touch', touch);
+    }
+  } catch (_) {}
+
+  const sticky = document.querySelector('.sticky-cta');
+  if (sticky) {
+    const inView = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+      sticky.classList.toggle('show', !inView.size);
+    });
+    ['.hero', '#consultation', '.footer'].forEach((sel) => { const el = document.querySelector(sel); if (el) io.observe(el); });
+  }
+
+  const form = document.querySelector('form[data-lead]');
   if (!form) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const status = form.querySelector('.status');
+  const idle = status.textContent;
   const btn = form.querySelector('button[type="submit"]');
   form.noValidate = true;
-  const setErr = (name, msg) => {
-    form.querySelector('[data-err="' + name + '"]').textContent = msg;
-    if (msg) form.elements[name].setAttribute('aria-invalid', 'true'); else form.elements[name].removeAttribute('aria-invalid');
+  const setErr = (el, msg) => {
+    form.querySelector('[data-err="' + el.name + '"]').textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
   };
-  form.addEventListener('input', (e) => {
-    const t = e.target;
-    if (t.name === 'name' || t.name === 'email') setErr(t.name, '');
-  });
+  let started = false;
+  form.addEventListener('focusin', () => { if (!started) { started = true; track('consultation_form_start'); } });
+  form.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) setErr(e.target, ''); });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (btn.disabled) return;
-    const data = new FormData(form);
-    [...data].forEach(([k, val]) => data.set(k, val.trim()));
-    const name = data.get('name'), email = data.get('email');
-    setErr('name', name ? '' : 'We’ll need your name to say hello.');
-    setErr('email', !email ? 'Where should we send your invite?' : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? '' : 'That address looks incomplete.');
+    form.querySelectorAll('input:not([type="hidden"]), textarea').forEach((el) => { el.value = el.value.trim(); });
+    form.querySelectorAll('[required]').forEach((el) => {
+      const msg = !el.value ? el.dataset.msg
+        : el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value) ? 'That email address looks incomplete.' : '';
+      setErr(el, msg);
+    });
     const bad = form.querySelector('[aria-invalid]');
     if (bad) { bad.focus(); return; }
+
+    form.elements.source_url.value = location.origin + location.pathname;
+    try {
+      form.elements.first_touch.value = localStorage.getItem('yap-first-touch') || 'direct';
+      form.elements.last_touch.value = localStorage.getItem('yap-last-touch') || 'direct';
+    } catch (_) {}
     btn.disabled = true;
     status.className = 'status';
     status.textContent = 'Sending…';
     try {
-      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-      if (!res.ok) throw new Error('bad status');
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error('status ' + res.status);
+      track('consultation_form_submit');
+      // a calendar link, when one is set on the form, opens with the name and email filled in
+      const booking = form.dataset.booking;
+      if (booking) {
+        const url = new URL(booking);
+        url.searchParams.set('name', form.elements.name.value);
+        url.searchParams.set('email', form.elements.email.value);
+        const link = form.querySelector('.book-link');
+        link.href = url;
+        link.hidden = false;
+        link.addEventListener('click', () => track('consultation_booking_started'), { once: true });
+        form.querySelector('.success-msg').textContent = 'Now choose a time that suits you. If you’d rather wait, we’ll email you to arrange one.';
+      }
       form.reset();
       form.classList.add('sent');
       form.querySelector('.success').focus();
       celebrate();
     } catch (_) {
+      // the visitor's answers stay in the form so they can simply try again
       status.className = 'status error';
       status.textContent = 'Something went wrong sending that. Please try again, or email us at hello@getyapscape.com.';
     } finally {
       btn.disabled = false;
+      if (status.className === 'status') status.textContent = idle;
     }
   });
 
