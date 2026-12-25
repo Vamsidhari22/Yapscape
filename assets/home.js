@@ -1,20 +1,25 @@
-// Homepage motion: the hero's growth route, cursor depth, scroll-linked pieces and the product tour.
+// Homepage motion: the hero's growth route, cursor depth and the scroll-linked approach line.
 // With reduced motion everything stays still and fully drawn.
 (() => {
+  // links to sections that were removed (Dec 2026) land on Services
+  if (location.hash === '#who-we-work-with' || location.hash === '#about') {
+    history.replaceState(null, '', '#services');
+    addEventListener('load', () => document.getElementById('services').scrollIntoView());
+  }
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
   // looping animations pause while their block is off screen
   const idle = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('idle', !e.isIntersecting)), { rootMargin: '60px' });
-  $$('.hero, .ticker, .ache-card, .venn, .tile, .pipe, .step3, .consult').forEach((el) => idle.observe(el));
+  $$('.hero, .ache-card, .tile, .plan, .pipe, .step3, .consult').forEach((el) => idle.observe(el));
 
   // ---- the growth route: a comet climbs the steps; each piece of work lights up as it arrives ----
   const stage = $('.stage');
   const lit = stage.querySelector('.route-lit');
   const comet = stage.querySelector('.comet');
   const nodes = [...stage.querySelectorAll('.node[data-i]')];
-  const labels = [...stage.querySelectorAll('.route-labels text[data-i]')];
   const cards = [...stage.querySelectorAll('.wk')];
   const next = stage.querySelector('.next');
   const L = lit.getTotalLength();
@@ -50,7 +55,6 @@
       if (act !== active) {
         active = act;
         cards.forEach((c, i) => c.classList.toggle('on', i === act));
-        labels.forEach((t, i) => t.classList.toggle('on', i === act));
       }
       if (show !== shown) { shown = show; cards.forEach((c, i) => c.classList.toggle('show', i === show)); }
       if (end !== ending) { ending = end; next.classList.toggle('on', end); }
@@ -102,11 +106,10 @@
     hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); hero.classList.remove('pointer'); });
   }
 
-  // ---- scroll: reading line, the stage flattens, the approach line fills, the browser frame straightens ----
+  // ---- scroll: reading line, the stage flattens, the approach line fills ----
   const read = $('.read-line');
   const path3 = $('.path3');
   const steps = $$('.step3');
-  const browser = $('.browser');
   const clamp = (v) => Math.min(1, Math.max(0, v));
   let queued = false;
   const onScroll = () => {
@@ -119,16 +122,10 @@
     const p = clamp((innerHeight * 0.72 - r.top) / r.height);
     path3.style.setProperty('--p', p.toFixed(3));
     steps.forEach((s, i) => s.classList.toggle('lit', p >= [0.02, 0.36, 0.7][i]));
-    const b = browser.getBoundingClientRect();
-    browser.style.setProperty('--tilt', (clamp((b.top - innerHeight * 0.2) / (innerHeight * 0.7)) * 16).toFixed(2));
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   if (reduce) steps.forEach((s) => s.classList.add('lit'));
   onScroll();
 
-  // ---- product tour: plays only while in view; with reduced motion it waits for the visitor ----
-  const v = $('.browser video');
-  if (reduce) v.controls = true;
-  else new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.35 }).observe(v);
 })();
