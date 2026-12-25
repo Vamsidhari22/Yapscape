@@ -1,40 +1,36 @@
 # Yapscape
 
-> Yapscape is an AI-native growth partner for service businesses, based in Singapore. It helps businesses reach customers, improve their operations and grow through tailored marketing, strategy and AI-powered technology. Work is tailored to each business; there are no fixed packages or published prices.
+> Yapscape is an AI-native growth partner based in Singapore. It helps businesses reach more customers and work more efficiently through tailored marketing, strategy and AI-powered technology. Work is tailored to each business; there are no fixed packages or published prices.
 
-Examples on the website are illustrative and use made-up businesses.
+Examples on the website are illustrative.
 
 ## Services
 
 - Marketing & Distribution
-  - Content and brand distribution: content strategy, planning and calendars; ideation and scripting; founder-led content and LinkedIn ghostwriting; social media content and short-form video editing; repurposing; organic publishing and performance optimisation.
-  - Outreach and lead generation: ideal customer profiling, prospect research and lead lists; personalised cold email and LinkedIn outreach; sequences and follow-up; lead qualification and campaign optimisation.
-  - Search and discoverability: search engine optimisation (SEO); generative engine optimisation (GEO), meaning visibility in AI-powered search and answer engines; keyword and search-intent research; website content optimisation.
-- Strategy: market, audience and competitor research (including social listening where relevant); brand positioning and messaging; growth and content strategy; growth assessments and prioritisation; performance analysis.
-- Technology & AI Systems: AI and workflow automation; sales and growth infrastructure such as landing pages, sales funnels, CRM integrations, lead qualification, routing and follow-up; custom internal tools, reporting dashboards and integrations.
+  - Content and brand distribution: content strategy, planning, ideation and scripting; founder-led content and LinkedIn ghostwriting; social media content creation and short-form video editing; repurposing, publishing and organic distribution.
+  - Outreach and lead generation: customer profiling, prospect research and lead lists; personalised cold email and LinkedIn outreach; outreach sequences, follow-up and lead qualification.
+  - Search and discoverability: search engine optimisation (SEO); generative engine optimisation (GEO), meaning discoverability in AI-powered search and answers; search intent, keyword research and website content optimisation.
+- Strategy: market, customer and competitor research (including social listening where relevant); brand positioning and messaging; growth and content strategy, customer profiling and channel selection; growth assessments, performance analysis and optimisation.
+- Technology & AI Systems: AI and workflow automation; sales and growth infrastructure such as landing pages, sales funnels, CRM integrations, lead qualification and follow-up; custom internal tools, dashboards and integrations.
 
 Yapscape does not offer paid advertising management.
 
-## Who it works with
-
-Established service businesses, primarily in Singapore and mostly B2B: professional services, consulting firms, technology service firms, recruitment agencies, interior design firms and other specialised service businesses.
-
 ## How engagements work
 
-1. Understand: a free 30-minute consultation, then getting to know the business, its customers, goals and challenges.
-2. Build: prioritising opportunities and implementing the marketing, workflows and technology the business needs.
-3. Grow: measuring performance, refining what works and supporting the business as it evolves.
+1. Understand: identify the business's goals, customers and what's holding it back.
+2. Build: put the right strategies, campaigns and systems into action.
+3. Grow: review performance, refine what works and keep improving.
 
-Work can be a one-time project, an ongoing monthly retainer, or both. Pricing is quoted after understanding the scope. Clients keep their business data and ownership of bespoke deliverables, in line with the agreed engagement terms.
+Priorities and scope are agreed together. Work can be a project, an ongoing partnership, or both. Pricing depends on the work a business needs. Clients retain their business data and ownership of bespoke deliverables, in line with the agreed engagement terms.
 
 ## Technology
 
-Yapscape has built its own marketing intelligence software and AI integrations, and brings that engineering experience into client work.
+Yapscape has built its own marketing intelligence software and AI integrations, and brings that engineering experience into the systems it develops for businesses.
 
 ## Links
 
-- [Homepage](https://www.getyapscape.com/): services, approach, who we work with and FAQ
-- [Free consultation](https://www.getyapscape.com/#consultation)
+- [Homepage](https://www.getyapscape.com/): services, approach and FAQ
+- [Get in touch](https://www.getyapscape.com/#consultation)
 - [Contact](https://www.getyapscape.com/contact/): hello@getyapscape.com, or LinkedIn at https://www.linkedin.com/company/yapscape/
 - [Sample report from our software](https://www.getyapscape.com/sample-report/)
 - [Product login](https://app.getyapscape.com/) for existing software users
